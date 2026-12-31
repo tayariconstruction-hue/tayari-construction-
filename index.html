@@ -3,1141 +3,752 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071a35">
-<meta name="description" content="TAYARI CONSTRUCTION SARL - Nous bâtissons votre avenir. Construction, plomberie, électricité, carrelage, finissage, peinture et soudure.">
-<title>TAYARI CONSTRUCTION SARL | Nous bâtissons votre avenir</title>
+<title>TAYARI CONSTRUCTION SARL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root{
- --navy:#071a35;
- --blue:#102d52;
- --blue2:#183e69;
- --gold:#d6ad55;
- --gold2:#f0d38b;
- --white:#fff;
- --light:#f4f6fa;
- --text:#263449;
- --shadow:5px 5px 0 rgba(214,173,85,.65);
-}
-
 *{margin:0;padding:0;box-sizing:border-box}
+body{background:#07090a;color:#fff;font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,94%);margin:auto}
+h1,h2,h3{font-family:"Playfair Display",serif;font-weight:600}
+.orange{color:#ff6a00}
 
-html{
- scroll-behavior:smooth;
- scroll-padding-top:120px;
+header{position:sticky;top:0;z-index:50;background:rgba(7,9,10,.96)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.menu{display:flex;gap:30px;font-size:12px;color:#ddd}
+.menu a:first-child{color:#ff6a00;border-bottom:1px solid #ff6a00;padding-bottom:5px}
+
+.whatsapp-top{
+display:inline-flex;align-items:center;gap:8px;
+background:linear-gradient(90deg,#ff7a00,#ff5e00);
+color:#fff;border-radius:30px;padding:10px 18px;
+font-size:11px;font-weight:700;white-space:nowrap;
+box-shadow:0 8px 26px rgba(255,106,0,.35)
 }
-
-body{
- font-family:Arial,Helvetica,sans-serif;
- color:var(--text);
- background:white;
- overflow-x:hidden;
-}
-
-a{text-decoration:none;color:inherit}
-button{font-family:inherit;cursor:pointer}
-section{padding:90px 6%}
-.container{max-width:1250px;margin:auto}
-
-.section-heading{text-align:center;margin-bottom:45px}
-.section-heading small{
- color:#a77c25;
- font-weight:bold;
- letter-spacing:3px;
- text-transform:uppercase;
-}
-.section-heading h2{
- color:var(--navy);
- font-size:clamp(27px,4vw,42px);
- margin-top:12px;
-}
-.section-heading p{margin-top:12px;color:#687589}
-
-.gold-line{
- width:65px;height:4px;
- background:var(--gold);
- margin:15px auto;
- border-radius:5px;
-}
-
-/* INTRODUCTION VIDEO */
-
-#intro{
- position:fixed;
- inset:0;
- z-index:99999;
- background:#000;
- display:flex;
- align-items:center;
- justify-content:center;
- transition:opacity 1s ease,visibility 1s ease;
-}
-
-#intro video{
- width:100%;
- height:100%;
- object-fit:cover;
-}
-
-.intro-overlay{
- position:absolute;
- inset:0;
- background:linear-gradient(transparent,rgba(0,0,0,.5));
- display:flex;
- justify-content:center;
- align-items:center;
- pointer-events:none;
-}
-
-.intro-overlay h1{
- color:white;
- font-size:clamp(35px,8vw,75px);
- letter-spacing:5px;
- text-align:center;
- text-shadow:0 3px 15px black;
-}
-
-#intro.hidden{
- opacity:0;
- visibility:hidden;
- pointer-events:none;
-}
-
-/* HEADER */
-
-header{
- position:sticky;
- top:0;
- z-index:1000;
- background:rgba(7,26,53,.94);
- backdrop-filter:blur(15px);
- border-bottom:2px solid var(--gold);
- padding:15px 5%;
-}
-
-.brand{
- text-align:center;
- font-size:25px;
- font-weight:900;
- color:white;
- letter-spacing:1px;
-}
-.brand span{color:var(--gold)}
-.brand-line{
- width:80px;height:3px;
- background:var(--gold);
- margin:8px auto 13px;
-}
-
-nav{
- display:flex;
- justify-content:center;
- gap:10px;
- overflow-x:auto;
- padding:5px 0;
- scrollbar-width:none;
-}
-nav::-webkit-scrollbar{display:none}
-
-nav a{
- flex-shrink:0;
- color:white;
- padding:10px 15px;
- border:1px solid var(--gold);
- border-radius:7px;
- font-size:13px;
- font-weight:bold;
- box-shadow:3px 3px 0 var(--gold);
- transition:.25s;
-}
-nav a:hover,nav a.active{
- background:var(--gold);
- color:var(--navy);
- transform:translateY(-3px);
-}
-
-/* HERO */
+.whatsapp-top svg{width:15px;height:15px;fill:#fff}
 
 .hero{
- min-height:90vh;
- display:flex;
- align-items:center;
- position:relative;
- background:
- linear-gradient(90deg,rgba(4,19,40,.94),rgba(4,19,40,.65)),
- url('./photos/ABCDEF.jpg') center/cover no-repeat;
- color:white;
- padding:80px 7%;
+position:relative;overflow:hidden;
+background:radial-gradient(circle at 74% 38%,rgba(255,106,0,.15),transparent 34%),#07090a
 }
 
-.hero-content{max-width:850px;position:relative;z-index:2}
-
-.badge{
- display:inline-block;
- border:1px solid var(--gold);
- color:var(--gold2);
- padding:10px 17px;
- border-radius:30px;
- font-size:12px;
- font-weight:bold;
- letter-spacing:2px;
- margin-bottom:25px;
+.hero-grid{
+display:grid;
+grid-template-columns:1.02fr .98fr;
+align-items:start;
+gap:18px;
+min-height:500px;
+padding:30px 0 44px
 }
 
-.hero h1{
- font-size:clamp(36px,6vw,68px);
- line-height:1.15;
- margin-bottom:25px;
-}
-.hero h1 span{color:var(--gold)}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#ccc;margin:16px 0 20px}
+.eyebrow span{color:#777;margin:0 7px}
 
-.hero p{
- font-size:18px;
- line-height:1.8;
- max-width:700px;
- color:#e3e8f0;
- margin-bottom:32px;
-}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.1;margin-bottom:24px}
+
+.hero-text{color:#c9c9c9;font-size:14px;line-height:1.65;margin-bottom:28px}
+
+.hero-btns{display:flex;align-items:center;gap:18px;margin-bottom:34px;flex-wrap:wrap}
 
 .btn{
- display:inline-flex;
- align-items:center;
- justify-content:center;
- gap:10px;
- padding:15px 22px;
- border-radius:6px;
- font-weight:bold;
- font-size:13px;
- transition:.3s;
- margin:5px;
- border:1px solid var(--gold);
+display:inline-flex;align-items:center;gap:14px;
+background:linear-gradient(90deg,#ff7a00,#ff5e00);
+color:#fff;font-weight:700;font-size:13px;
+padding:14px 24px;border-radius:30px;
+box-shadow:0 8px 30px rgba(255,106,0,.35);
+white-space:nowrap;cursor:pointer
 }
 
-.btn-gold{
- background:var(--gold);
- color:var(--navy);
- box-shadow:var(--shadow);
-}
-.btn-outline{color:white;background:transparent}
-.btn:hover{transform:translateY(-4px);box-shadow:0 7px 20px #0004}
+.btn.dark{background:#101416;border:1px solid #333;box-shadow:none}
+.btn svg{width:16px;height:16px;fill:#25d366}
 
-.btn svg{width:19px;height:19px;fill:currentColor}
-
-/* ABOUT */
-
-.about-box{
- max-width:950px;
- margin:auto;
- background:white;
- padding:35px;
- border-left:6px solid var(--gold);
- border-radius:8px;
- box-shadow:0 8px 30px #071a3512;
- line-height:1.9;
- font-size:17px;
+.btn.email{
+background:#101416;
+border:1px solid #ff6a00;
+box-shadow:none
 }
 
-/* SERVICES */
+.badges{display:flex;gap:22px;font-size:11px;color:#ccc;white-space:nowrap;flex-wrap:wrap}
+.badges span{display:flex;align-items:center;gap:7px}
 
-.services{background:var(--light)}
+.video-side{position:relative;padding-top:34px}
 
-.service-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:25px;
+.video-window{
+width:100%;
+height:300px;
+border-radius:12px;
+overflow:hidden;
+border:2px solid rgba(255,106,0,.8);
+box-shadow:0 0 30px rgba(255,106,0,.5),0 0 80px rgba(255,90,0,.25);
+background:#111;
+position:relative
 }
 
-.service-card{
- background:white;
- padding:30px 22px;
- text-align:center;
- border-radius:10px;
- border-top:4px solid var(--gold);
- box-shadow:var(--shadow);
- transition:.3s;
+.video-window video{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block
 }
 
-.service-card:hover{transform:translateY(-9px)}
-
-.icon-circle{
- width:78px;height:78px;
- margin:0 auto 20px;
- border:2px solid var(--gold);
- border-radius:50%;
- display:flex;
- align-items:center;
- justify-content:center;
- color:var(--gold);
+.video-placeholder{
+position:absolute;
+inset:0;
+display:grid;
+place-items:center;
+color:#aaa;
+font-size:12px;
+text-align:center;
+padding:15px
 }
 
-.icon-circle svg{
- width:40px;height:40px;
- stroke:currentColor;
- fill:none;
- stroke-width:1.7;
- stroke-linecap:round;
- stroke-linejoin:round;
+section{padding:42px 0}
+.label{font-size:10px;letter-spacing:3px;color:#ff7a00;margin-bottom:13px}
+
+.head-row{
+display:flex;align-items:flex-end;
+justify-content:space-between;
+gap:30px;margin-bottom:40px
 }
 
-.service-card h3{color:var(--navy);margin-bottom:12px}
-.service-card p{font-size:14px;line-height:1.7;color:#667386}
+h2{font-size:clamp(28px,4.4vw,46px);line-height:1.15}
+.head-right p{color:#999;font-size:11px;line-height:1.6;max-width:300px}
+.viewall{color:#ff7a00;font-size:11px;font-weight:600;white-space:nowrap}
 
-/* GALLERIES */
-
-.gallery{background:white}
-.gallery.alt{background:var(--light)}
-
-.gallery-badge{
- display:table;
- margin:0 auto 25px;
- background:var(--navy);
- color:var(--gold2);
- padding:10px 20px;
- border-radius:30px;
- font-size:12px;
- font-weight:bold;
- letter-spacing:2px;
+.services{
+display:grid;
+grid-template-columns:repeat(6,1fr);
+gap:18px;text-align:center
 }
 
-.media-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
- gap:22px;
+.service svg{
+width:42px;height:42px;
+stroke:#ff6a00;fill:none;stroke-width:1.5;
+stroke-linecap:round;stroke-linejoin:round;
+margin:0 auto 15px
 }
 
-.media-card{
- position:relative;
- overflow:hidden;
- border-radius:10px;
- background:var(--navy);
- box-shadow:0 5px 18px #071a3520;
- aspect-ratio:4/3;
+.service h4{font-size:12px;line-height:1.5;margin-bottom:7px}
+.service p{font-size:10px;color:#999;line-height:1.55}
+
+.urgent{
+background:linear-gradient(90deg,rgba(255,106,0,.16),#0d1113 48%);
+border:1px solid #2a1c10;
+border-radius:8px;
+padding:28px 34px;
+display:grid;
+grid-template-columns:1fr auto;
+align-items:center;
+gap:34px
 }
 
-.media-card img,.media-card video{
- width:100%;
- height:100%;
- object-fit:cover;
- display:block;
+.urgent .label{margin-bottom:8px}
+.urgent h3{font-size:clamp(25px,4vw,38px);margin-bottom:9px}
+.urgent p{color:#bbb;font-size:12px}
+
+.urgent-right{
+display:flex;
+align-items:center;
+gap:10px;
+flex-wrap:wrap
 }
 
-.media-card video{background:#000}
-
-.media-card video::-webkit-media-controls{
- z-index:5;
+.urgent-right small{
+display:block;
+width:100%;
+color:#999;
+font-size:10px;
+margin-top:5px
 }
 
-.watermark{
- position:absolute;
- left:50%;
- top:50%;
- transform:translate(-50%,-50%) rotate(-25deg);
- color:rgba(255,255,255,.28);
- font-size:clamp(15px,3vw,23px);
- font-weight:900;
- letter-spacing:3px;
- white-space:nowrap;
- pointer-events:none;
- z-index:4;
- text-shadow:0 2px 5px #0005;
+.urgent-right small b{color:#ff7a00;font-weight:500}
+
+.projects{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+.projects img,.projects video,.voirplus{
+width:100%;height:185px;object-fit:cover;
+border-radius:6px;background:#14181a;
+display:block;cursor:pointer
 }
 
-.empty-message{
- text-align:center;
- padding:35px;
- background:var(--light);
- border-radius:8px;
- color:#64748b;
- grid-column:1/-1;
+.voirplus{
+border:1px dashed #ff6a00;
+color:#ff6a00;
+display:grid;place-items:center;
+text-align:center;font-weight:700
 }
 
-/* INTERVENTIONS */
+.voirplus small{display:block;color:#aaa;font-size:10px;font-weight:500;margin-top:6px}
 
-.interventions{
- background:var(--navy);
- color:white;
+.gallery{display:none;margin-top:14px}
+.gallery.open{display:grid}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
+
+.step-top{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+
+.step-top b{
+font-family:"Playfair Display",serif;
+font-size:31px;color:#ff6a00;font-weight:500
 }
 
-.interventions .section-heading h2{color:white}
-.interventions .section-heading p{color:#cbd5e1}
-
-.intervention-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:22px;
+.step-top svg{
+width:30px;height:30px;
+stroke:#ff6a00;fill:none;stroke-width:1.6;
+stroke-linecap:round;stroke-linejoin:round
 }
 
-.intervention-card{
- padding:30px;
- background:#102b4e;
- border-radius:8px;
- border-bottom:4px solid var(--gold);
- box-shadow:5px 5px 0 rgba(214,173,85,.25);
- text-align:center;
-}
-.intervention-card h3{color:var(--gold2);margin-bottom:15px}
-.intervention-card p{color:#dbe4ef;line-height:1.7;margin-bottom:20px}
+.step h4{font-size:13px;margin-bottom:9px}
+.step p{color:#999;font-size:11px;line-height:1.6;max-width:200px}
 
-.intervention-card .btn{font-size:12px}
+footer{border-top:1px solid #1b1f21;padding:24px 0;color:#888;font-size:11px}
+.footer-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#ff7a00;font-weight:700}
 
-/* CONTACT */
-
-.contact{
- background:var(--gold);
- text-align:center;
- color:var(--navy);
+.lightbox{
+position:fixed;inset:0;background:rgba(0,0,0,.95);
+z-index:100;display:none;place-items:center;padding:20px
 }
 
-.contact h2{
- font-size:clamp(30px,5vw,45px);
- margin-bottom:20px;
+.lightbox.open{display:grid}
+.lightbox img{max-width:100%;max-height:88vh}
+
+.lightbox button{
+position:absolute;top:18px;right:22px;
+width:42px;height:42px;border:0;
+border-radius:50%;background:#ff6a00;
+color:#fff;font-size:22px;cursor:pointer
 }
 
-.contact p{font-size:19px;margin-bottom:25px}
-.contact .btn{
- background:var(--navy);
- color:white;
- border-color:var(--navy);
- box-shadow:4px 4px 0 rgba(7,26,53,.3);
+.empty{grid-column:1/-1;text-align:center;color:#888;padding:26px}
+
+@media(max-width:900px){
+.menu{gap:16px}
 }
 
-/* FOOTER */
+@media(max-width:640px){
 
-footer{
- background:#030e20;
- color:white;
- padding:35px 6%;
- text-align:center;
- border-top:4px solid var(--gold);
+.wrap{width:94%}
+.nav{padding:15px 0}
+.menu{gap:11px;font-size:9px}
+.whatsapp-top{font-size:9px;padding:8px 12px}
+.whatsapp-top svg{width:12px;height:12px}
+
+.hero-grid{
+grid-template-columns:1.05fr .95fr;
+min-height:360px;
+padding:18px 0 30px;
+gap:12px
 }
 
-footer h3{color:var(--gold);font-size:22px;margin-bottom:12px}
-footer p{line-height:1.8;color:#cbd5e1;font-size:14px}
+.eyebrow{font-size:7px;letter-spacing:2px;margin:10px 0 13px}
+.eyebrow span{margin:0 3px}
 
-.developer{margin-top:8px!important}
-.developer a{
- color:var(--gold2);
- text-decoration:underline;
- font-weight:bold;
+h1{font-size:32px;margin-bottom:15px}
+.hero-text{font-size:10px;line-height:1.55;margin-bottom:18px}
+
+.hero-btns{gap:9px;margin-bottom:22px}
+.btn{font-size:10px;padding:10px 14px;gap:8px}
+
+.badges{gap:9px;font-size:7px}
+
+.video-side{padding-top:26px}
+.video-window{height:190px;border-radius:9px}
+
+section{padding:32px 0}
+
+.head-row{margin-bottom:28px;gap:14px}
+h2{font-size:24px}
+.head-right{display:none}
+.viewall{font-size:9px}
+
+.services{gap:7px}
+.service svg{width:27px;height:27px;margin-bottom:9px}
+.service h4{font-size:8px}
+.service p{font-size:7px}
+
+.urgent{
+padding:19px 15px;
+gap:15px;
+grid-template-columns:1fr
 }
 
-/* FLOATING WHATSAPP */
+.urgent h3{font-size:20px}
+.urgent p{font-size:9px}
+.urgent .label{font-size:7px}
 
-.float-wa{
- position:fixed;
- right:20px;
- bottom:22px;
- width:60px;
- height:60px;
- background:white;
- border:2px solid var(--navy);
- border-radius:50%;
- display:flex;
- justify-content:center;
- align-items:center;
- box-shadow:4px 4px 0 var(--gold);
- z-index:900;
- animation:jump 6s infinite;
+.urgent-right{gap:8px}
+.urgent-right small{font-size:8px}
+
+.projects{gap:8px}
+.projects img,.projects video,.voirplus{height:100px}
+
+.steps{gap:15px}
+.step-top{gap:8px;margin-bottom:13px}
+.step-top b{font-size:20px}
+.step-top svg{width:20px;height:20px}
+.step h4{font-size:10px}
+.step p{font-size:8px}
 }
 
-.float-wa svg{width:33px;height:33px;fill:#20b85a}
-
-@keyframes jump{
- 0%,92%,100%{transform:translateY(0)}
- 94%{transform:translateY(-12px)}
- 96%{transform:translateY(0)}
- 98%{transform:translateY(-6px)}
-}
-
-@media(max-width:600px){
- section{padding:65px 5%}
- header{padding:12px 3%}
- .brand{font-size:20px}
- nav{justify-content:flex-start}
- nav a{padding:9px 12px;font-size:12px}
- .hero{min-height:85vh;padding:65px 6%}
- .hero p{font-size:15px}
- .about-box{padding:24px;font-size:15px}
- .media-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
- .service-card{padding:22px 12px}
- .service-card h3{font-size:15px}
- .service-card p{font-size:12px}
- .icon-circle{width:60px;height:60px}
- .icon-circle svg{width:32px;height:32px}
- .intervention-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
- .intervention-card{padding:20px 12px}
- .intervention-card h3{font-size:15px}
- .intervention-card p{font-size:12px}
- .intervention-card .btn{padding:11px;font-size:10px}
- .float-wa{width:54px;height:54px;right:14px;bottom:15px}
-}
-
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{
-  scroll-behavior:auto!important;
-  animation:none!important;
-  transition:none!important;
- }
+@media(max-width:380px){
+.hero-grid{gap:8px}
+h1{font-size:28px}
+.hero-text{font-size:9px}
+.video-window{height:165px}
+.btn{font-size:9px;padding:9px 10px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- INTRODUCTION VIDEO -->
-<div id="intro">
- <video id="introVideo" autoplay playsinline preload="auto">
-  <source src="./12345678.mp4" type="video/mp4">
- </video>
- <div class="intro-overlay">
-  <h1>BIENVENUE</h1>
- </div>
-</div>
-
-<!-- HEADER -->
 <header>
- <div class="brand">
-  TAYARI <span>CONSTRUCTION SARL</span>
- </div>
- <div class="brand-line"></div>
+<div class="wrap nav">
 
- <nav>
-  <a href="#accueil">Accueil</a>
-  <a href="#apropos">À propos</a>
-  <a href="#services">Services</a>
-  <a href="#photos">Photos</a>
-  <a href="#videos">Vidéos</a>
-  <a href="#interventions">Interventions</a>
-  <a href="#contact">Contact</a>
- </nav>
-</header>
+<nav class="menu">
+<a href="#home">Accueil</a>
+<a href="#services">Services</a>
+<a href="#projects">Réalisations</a>
+<a href="#about">À propos</a>
+<a href="#process">Processus</a>
+<a href="#contact">Contact</a>
+</nav>
 
-<main>
-
-<!-- ACCUEIL -->
-<section class="hero" id="accueil">
- <div class="hero-content">
-  <span class="badge">BÂTIMENT ET TRAVAUX TECHNIQUES</span>
-
-  <h1>
-   BIENVENUE SUR LE SITE OFFICIEL DE
-   <span>TAYARI CONSTRUCTION SARL</span>
-  </h1>
-
-  <p>
-   Nous sommes une entreprise générale de construction spécialisée
-   dans les travaux de bâtiment, les installations techniques,
-   les finitions et les solutions adaptées à vos projets.
-   Notre engagement : qualité, expertise, confiance et réactivité.
-  </p>
-
-  <a href="#photos" class="btn btn-gold">DÉCOUVRIR NOS RÉALISATIONS</a>
-
-  <a href="https://wa.me/243907470757" target="_blank" class="btn btn-outline">
-   <svg viewBox="0 0 24 24">
-    <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.5-.8-1.7-.9s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.3.2-.4.7-1.2.1-.2 0-.4 0-.5l-.8-1.8c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3s-.9.9-.9 2.1 1 2.4 1.1 2.6c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/>
-   </svg>
-   NOUS CONTACTER
-  </a>
- </div>
-</section>
-
-<!-- À PROPOS -->
-<section id="apropos">
- <div class="container">
-  <div class="section-heading">
-   <small>Notre identité</small>
-   <h2>À PROPOS DE NOUS</h2>
-   <div class="gold-line"></div>
-  </div>
-
-  <div class="about-box">
-   <strong>TAYARI CONSTRUCTION SARL</strong> est un groupe général
-   de construction qui accompagne les particuliers, les entreprises
-   et les partenaires dans la réalisation de leurs projets.
-
-   De la construction des structures aux travaux de finissage,
-   en passant par les installations techniques, nous mettons
-   notre expertise au service de vos ambitions.
-
-   <br><br>
-   <strong>Nos valeurs :</strong>
-   Qualité, Expertise, Confiance et Réactivité.
-
-   <br><br>
-   <strong>Notre slogan :</strong>
-   Nous bâtissons votre avenir.
-  </div>
- </div>
-</section>
-
-<!-- SERVICES -->
-<section class="services" id="services">
- <div class="container">
-  <div class="section-heading">
-   <small>Nos compétences</small>
-   <h2>NOS SERVICES</h2>
-   <div class="gold-line"></div>
-   <p>Des solutions professionnelles pour tous vos projets.</p>
-  </div>
-
-  <div class="service-grid">
-
-   <!-- CONSTRUCTION INDUSTRIELLE -->
-   <article class="service-card">
-    <div class="icon-circle">
-     <svg viewBox="0 0 48 48">
-      <path d="M5 40h38M9 40V25h30v15M14 25v-8h20v8M5 8h30M10 8v12M35 8l-7 7M32 8h3v3"/>
-      <path d="M15 31h5v5h-5zM28 31h5v5h-5z"/>
-     </svg>
-    </div>
-    <h3>Construction Industrielle</h3>
-    <p>Bâtiments industriels, entrepôts et structures métalliques.</p>
-   </article>
-
-   <!-- PLOMBERIE -->
-   <article class="service-card">
-    <div class="icon-circle">
-     <svg viewBox="0 0 48 48">
-      <path d="M9 19h30v6H9zM14 19V9h14v10M28 13h7v6M39 25v5"/>
-      <path d="M39 30c0 4-5 4-5 0 0-2 2.5-5 2.5-5S39 28 39 30z"/>
-     </svg>
-    </div>
-    <h3>Plomberie</h3>
-    <p>Installation, dépannage et rénovation sanitaire.</p>
-   </article>
-
-   <!-- ELECTRICITE -->
-   <article class="service-card">
-    <div class="icon-circle">
-     <svg viewBox="0 0 48 48">
-      <rect x="9" y="6" width="30" height="36" rx="3"/>
-      <path d="M17 13h14v8H17zM17 29h5M17 35h5"/>
-      <path d="M29 25l-6 9h5l-2 7 7-11h-5l1-5z"/>
-     </svg>
-    </div>
-    <h3>Électricité</h3>
-    <p>Installation électrique, mise aux normes et maintenance.</p>
-   </article>
-
-   <!-- CARRELAGE -->
-   <article class="service-card">
-    <div class="icon-circle">
-     <svg viewBox="0 0 48 48">
-      <path d="M7 7h16v16H7zM25 7h16v16H25zM7 25h16v16H7zM25 25h16v16H25z"/>
-      <path d="M15 7v16M7 15h16M33 7v16M25 15h16M15 25v16M7 33h16M33 25v16M25 33h16"/>
-     </svg>
-    </div>
-    <h3>Carrelage</h3>
-    <p>Pose de carrelage, sols et murs, finitions soignées.</p>
-   </article>
-
-   <!-- FINISSAGE -->
-   <article class="service-card">
-    <div class="icon-circle">
-     <svg viewBox="0 0 48 48">
-      <path d="M8 34l18-18 7 7-18 18zM26 16l5-5 7 7-5 5M7 42h34"/>
-      <path d="M13 34l5 5M29 18l5 5"/>
-     </svg>
-    </div>
-    <h3>Finissage</h3>
-    <p>Staff, plafond, enduits et finitions intérieures.</p>
-   </article>
-
-   <!-- PEINTURE -->
-   <article class="service-card">
-    <div class="icon-circle">
-     <svg viewBox="0 0 48 48">
-      <path d="M9 9h30v12H9zM13 21v7h22v-7M24 28v14M20 42h8"/>
-      <path d="M15 13h18M19 9v12M29 9v12"/>
-     </svg>
-    </div>
-    <h3>Peinture</h3>
-    <p>Peinture intérieure et extérieure, finition impeccable.</p>
-   </article>
-
-   <!-- SOUDURE -->
-   <article class="service-card">
-    <div class="icon-circle">
-     <svg viewBox="0 0 48 48">
-      <path d="M8 33h15l6-7 7 4-7 9H13zM23 33l7-13 6 3-5 10"/>
-      <path d="M34 11l3-4M40 16h5M35 21l4 4M12 10l2-4M7 15H3"/>
-      <path d="M29 17l3-3M32 12l3-3"/>
-     </svg>
-    </div>
-    <h3>Soudure</h3>
-    <p>Structures métalliques, portails et réparations.</p>
-   </article>
-
-  </div>
- </div>
-</section>
-
-<!-- PHOTOS -->
-<section class="gallery" id="photos">
- <div class="container">
-  <div class="section-heading">
-   <small>Nos réalisations</small>
-   <h2>RÉALISATIONS & INTERVENTIONS</h2>
-   <div class="gold-line"></div>
-  </div>
-
-  <div class="gallery-badge">GALERIE EN LIGNE</div>
-  <div class="media-grid" id="photoGrid">
-   <div class="empty-message">Chargement des photos...</div>
-  </div>
- </div>
-</section>
-
-<!-- VIDEOS -->
-<section class="gallery alt" id="videos">
- <div class="container">
-  <div class="section-heading">
-   <small>En images</small>
-   <h2>NOS VIDÉOS</h2>
-   <div class="gold-line"></div>
-  </div>
-
-  <div class="gallery-badge">VIDÉOS EN LIGNE</div>
-  <div class="media-grid" id="videoGrid">
-   <div class="empty-message">Chargement des vidéos...</div>
-  </div>
- </div>
-</section>
-
-<!-- INTERVENTIONS -->
-<section class="interventions" id="interventions">
- <div class="container">
-  <div class="section-heading">
-   <small>Nos engagements</small>
-   <h2>CE QUE NOUS FAISONS</h2>
-   <div class="gold-line"></div>
-   <p>Nous vous accompagnons dans vos projets.</p>
-  </div>
-
-  <div class="intervention-grid">
-
-   <article class="intervention-card">
-    <h3>Construction</h3>
-    <p>Nous réalisons vos projets de construction avec professionnalisme.</p>
-    <a class="btn btn-gold" href="https://wa.me/243907470757" target="_blank">Nous contacter</a>
-   </article>
-
-   <article class="intervention-card">
-    <h3>Finitions</h3>
-    <p>Nous apportons soin et précision aux détails de vos ouvrages.</p>
-    <a class="btn btn-gold" href="https://wa.me/243907470757" target="_blank">Nous contacter</a>
-   </article>
-
-   <article class="intervention-card">
-    <h3>Apport d'affaires</h3>
-    <p>Nous développons des opportunités et des relations professionnelles.</p>
-    <a class="btn btn-gold" href="https://wa.me/243907470757" target="_blank">Nous contacter</a>
-   </article>
-
-   <article class="intervention-card">
-    <h3>Collaboration</h3>
-    <p>Nous travaillons avec des partenaires pour bâtir ensemble l'avenir.</p>
-    <a class="btn btn-gold" href="https://wa.me/243907470757" target="_blank">Nous contacter</a>
-   </article>
-
-  </div>
- </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
- <div class="container">
-  <h2>CONTACTEZ-NOUS</h2>
-  <p>Parlons de votre prochain projet de construction.</p>
-
-  <p><strong>WhatsApp : +243 907 470 757</strong></p>
-
-  <a href="https://wa.me/243907470757" target="_blank" class="btn">
-   CONTACTER SUR WHATSAPP
-  </a>
-
-  <a href="https://wa.me/243907470757?text=Bonjour%20TAYARI%20CONSTRUCTION%20SARL%2C%20je%20souhaite%20demander%20un%20devis."
-   target="_blank" class="btn">
-   DEMANDER UN DEVIS
-  </a>
- </div>
-</section>
-
-</main>
-
-<!-- FOOTER -->
-<footer>
- <h3>TAYARI CONSTRUCTION SARL</h3>
- <p>Protégez-vous, confiez vos travaux à des professionnels.</p>
- <p>Nous bâtissons votre avenir.</p>
-
- <p style="margin-top:20px">
- © 2027 TAYARI CONSTRUCTION SARL — Tous droits réservés.
- </p>
-
- <p class="developer">
- Site développé par
- <a href="https://wa.me/243996862287" target="_blank">Gaspard Ngoy</a>.
- </p>
-</footer>
-
-<!-- WHATSAPP FLOTTANT -->
-<a class="float-wa"
- href="https://wa.me/243907470757"
- target="_blank"
- aria-label="Contacter TAYARI CONSTRUCTION sur WhatsApp">
- <svg viewBox="0 0 24 24">
-  <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.5-.8-1.7-.9s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.3.2-.4.7-1.2.1-.2 0-.4 0-.5l-.8-1.8c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3s-.9.9-.9 2.1 1 2.4 1.1 2.6c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/>
- </svg>
+<a class="whatsapp-top" href="https://wa.me/243907470757" target="_blank">
+<svg viewBox="0 0 24 24">
+<path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6a.5.5 0 0 0 0-.5c-.1-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.7.7.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6A11.8 11.8 0 0 0 1.9 17.9L.1 24l6.3-1.6A11.8 11.8 0 1 0 12 .2"/>
+</svg>
+Nous contacter WhatsApp
 </a>
 
+</div>
+</header>
+
+<main class="hero" id="home">
+
+<div class="wrap hero-grid">
+
+<div>
+
+<div class="eyebrow">
+nous somme TAYARI pour vous servir ! <span></span>   <span></span> 
+</div>
+
+<h1>
+Construire<br>
+<span class="orange">aujourd'hui,</span><br>
+pour demain.
+</h1>
+
+<p class="hero-text">
+Des travaux solides, modernes et durables<br>
+pour vos projets résidentiels, commerciaux et industriels.
+</p>
+
+<div class="hero-btns">
+
+<a class="btn" href="https://wa.me/243907470757" target="_blank">
+Demander un devis <span>→</span>
+</a>
+
+<a class="btn dark" href="https://wa.me/243907470757" target="_blank">
+<svg viewBox="0 0 24 24">
+<path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6a.5.5 0 0 0 0-.5c-.1-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.7.7.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6A11.8 11.8 0 0 0 1.9 17.9L.1 24l6.3-1.6A11.8 11.8 0 1 0 12 .2"/>
+</svg>
+WhatsApp
+</a>
+
+</div>
+
+<div class="badges">
+<span>Entreprise de confiance</span>
+<span>Équipe qualifiée</span>
+<span>Satisfaction client</span>
+<span>Intervention locale</span>
+</div>
+
+</div>
+
+<!-- FENÊTRE VIDÉO À DROITE DU TEXTE -->
+
+<div class="video-side">
+<div class="video-window" id="videoWindow">
+<div class="video-placeholder">Chargement de notre vidéo...</div>
+</div>
+</div>
+
+</div>
+</main>
+
+<section id="services">
+<div class="wrap">
+
+<div class="label">NOS SERVICES</div>
+
+<div class="head-row">
+<h2>Nos solutions de construction</h2>
+<div class="head-right">
+<p>De la conception à la livraison, nous réalisons vos travaux avec rigueur et qualité.</p>
+</div>
+</div>
+
+<div class="services">
+
+<div class="service">
+<svg viewBox="0 0 24 24">
+<path d="M3 11 12 3l9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/>
+</svg>
+<h4>Construction<br>&amp; Bâtiment</h4>
+<p>Maisons, immeubles<br>&amp; ouvrages</p>
+</div>
+
+<div class="service">
+<svg viewBox="0 0 24 24">
+<path d="M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M15 9h3a1 1 0 0 1 1 1v11M3 21h18M8 7h2M8 11h2M8 15h2M12 7h1M12 11h1M12 15h1"/>
+</svg>
+<h4>Rénovation &amp;<br>Réhabilitation</h4>
+<p>Rénovations intérieures<br>&amp; extérieures</p>
+</div>
+
+<div class="service">
+<h4>Études &amp; Plans</h4>
+<p>Conception, plans<br>&amp; études techniques</p>
+</div>
+
+<div class="service">
+<svg viewBox="0 0 24 24">
+<path d="M4 4h13v6H4zM17 7h3v5h-8v3M10 15h4v6h-4z"/>
+</svg>
+<h4>Aménagement<br>&amp; Finitions</h4>
+<p>Peinture, carrelage<br>&amp; finitions</p>
+</div>
+
+<div class="service">
+<svg viewBox="0 0 24 24">
+<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>
+</svg>
+<h4>Électricité &amp;<br>Plomberie</h4>
+<p>Installation électrique<br>&amp; sanitaire</p>
+</div>
+
+<div class="service">
+<svg viewBox="0 0 24 24">
+<path d="M3 5h18M5 5v4M12 5v4M19 5v4M3 13h18M7 13v3M17 13v3M3 20h18"/>
+</svg>
+<h4>Plafond &amp;<br>Masticage</h4>
+<p>Plafond, masticage<br>&amp; enduits</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- RÉALISATIONS -->
+
+<section id="projects" style="padding-top:0">
+<div class="wrap">
+
+<div class="label">NOS RÉALISATIONS</div>
+
+<div class="head-row">
+<h2>Nos projets récents</h2>
+<a class="viewall" href="#projects" id="viewPortfolio">
+Voir toutes nos réalisations →
+</a>
+</div>
+
+<div class="projects" id="projectGrid">
+<p class="empty">Chargement des photos et vidéos...</p>
+</div>
+
+<div class="projects gallery" id="gallery"></div>
+
+</div>
+</section>
+
+<!-- PROCESSUS -->
+
+<section id="process" style="padding-top:0">
+
+<div class="wrap">
+
+<div class="label">NOTRE MÉTHODE</div>
+
+<div class="head-row">
+<h2>Comment nous travaillons</h2>
+</div>
+
+<!-- PROJET DE CONSTRUCTION DÉPLACÉ ICI -->
+
+<div class="urgent">
+
+<div>
+<div class="label">VOTRE PROJET, NOTRE PRIORITÉ</div>
+
+<h3>Un projet de construction ?</h3>
+
+<p>
+Parlons-en dès aujourd'hui. Devis gratuit et sans engagement.
+</p>
+</div>
+
+<div class="urgent-right">
+
+<a class="btn" href="https://wa.me/243907470757" target="_blank">
+Discuter sur WhatsApp
+</a>
+
+<a class="btn email" href="mailto:tayariconstruction@gmail.com">
+Email →
+</a>
+
+<small>
+✓ Réponse rapide &nbsp; ✓ Devis gratuit &nbsp; ✓ Accompagnement complet
+</small>
+
+</div>
+
+</div>
+
+<br><br>
+
+<div class="steps">
+
+<div class="step">
+<div class="step-top">
+<b>01</b>
+<svg viewBox="0 0 24 24">
+<path d="M4 4h16v12H9l-5 4z"/>
+<path d="M8 9h.1M12 9h.1M16 9h.1"/>
+</svg>
+</div>
+<h4>Étude &amp; Devis</h4>
+<p>Nous étudions votre besoin et vous proposons un devis détaillé.</p>
+</div>
+
+<div class="step">
+<div class="step-top">
+<b>02</b>
+<svg viewBox="0 0 24 24">
+<path d="M6 2h9l5 5v15H6z"/>
+<path d="M14 2v6h6M9 13h7M9 17h7"/>
+</svg>
+</div>
+<h4>Planification</h4>
+<p>Validation des plans et organisation du chantier.</p>
+</div>
+
+<div class="step">
+<div class="step-top">
+<b>03</b>
+<svg viewBox="0 0 24 24">
+<path d="M4 16a8 8 0 0 1 6-7.7V5h4v3.3A8 8 0 0 1 20 16M2.5 19h19M4 16h16v3H4z"/>
+</svg>
+</div>
+<h4>Réalisation</h4>
+<p>Nos équipes exécutent les travaux avec rigueur et sécurité.</p>
+</div>
+
+<div class="step">
+<div class="step-top">
+<b>04</b>
+</div>
+<h4>Livraison &amp; Suivi</h4>
+<p>Remise des clés et suivi après la livraison.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<footer id="contact">
+
+<div class="wrap footer-in">
+
+<span>© 2026 TAYARI CONSTRUCTION SARL — Tous droits réservés.</span>
+
+<span>
+Developed by
+<a href="https://wa.me/243996862287" target="_blank">
+Gaspard Ngøy
+</a>
+</span>
+
+</div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+<button onclick="closeLightbox()">×</button>
+<img id="lightboxImg" alt="Réalisation TAYARI CONSTRUCTION">
+</div>
+
 <script>
-/* ==========================================
-   CONFIGURATION GITHUB
-   Modifier ces constantes si nécessaire.
-========================================== */
 
-const GITHUB_USER = "tayariconstruction-hue";
-const GITHUB_REPO = "tayari-construction-";
-const GITHUB_PHOTO_FOLDER = "photos";
-const GITHUB_VIDEO_FOLDER = "videos";
+const OWNER="tayariconstruction-hue";
+const REPO="tayari-construction-";
+const API="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/";
 
-/* ==========================================
-   INTRODUCTION VIDEO
-========================================== */
+const IMG=["jpg","jpeg","png","webp","gif"];
+const VID=["mp4","webm","mov","mkv","avi"];
 
-const intro = document.getElementById("intro");
-const introVideo = document.getElementById("introVideo");
-
-document.body.style.overflow = "hidden";
-
-let introFinished = false;
-
-function finishIntro(){
- if(introFinished) return;
-
- introFinished = true;
- intro.classList.add("hidden");
- document.body.style.overflow = "";
- 
- setTimeout(()=>{
-  intro.remove();
- },1100);
+function ext(n){
+return n.split(".").pop().toLowerCase();
 }
 
-// Tentative de lecture automatique AVEC son.
-// Certains navigateurs peuvent bloquer cette lecture.
-introVideo.muted = false;
-introVideo.volume = 1;
-
-const playPromise = introVideo.play();
-
-if(playPromise !== undefined){
- playPromise.catch(()=>{
-  // Si le navigateur bloque le son, nouvelle tentative silencieuse.
-  // Les contrôles ne sont pas ajoutés : l'introduction reste automatique.
-  introVideo.muted = true;
-  introVideo.play().catch(()=>{});
- });
+function base(n){
+return n.replace(/\.[^.]+$/,"");
 }
 
-// Fin de la vidéo ou durée maximale de 4 secondes.
-introVideo.addEventListener("ended",finishIntro);
-
-setTimeout(finishIntro,4000);
-
-// Si le fichier vidéo ne fonctionne pas.
-introVideo.addEventListener("error",finishIntro);
-
-/* ==========================================
-   GALERIES AUTOMATIQUES GITHUB
-========================================== */
-
-const API_BASE =
- `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/`;
-
-const RAW_BASE =
- `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/HEAD/`;
-
-/* Extensions autorisées */
-
-const PHOTO_EXTENSIONS = [
- "jpg","jpeg","png","webp","gif"
-];
-
-const VIDEO_EXTENSIONS = [
- "mp4","webm","ogg","mov","m4v"
-];
-
-/* Date présente dans les noms de fichiers */
-
-function getFileDate(name){
- const match = name.match(
-  /(?:19|20)\d{2}[-_]?\d{2}[-_]?\d{2}/
- );
-
- if(match){
-  return match[0].replace(/[-_]/g,"");
- }
-
- return "";
+function normalizeName(n){
+return n.toLowerCase().replace(/[\s_-]/g,"");
 }
 
-/* Tri du plus récent au plus ancien */
+async function list(path){
 
-function sortNewest(files){
- return files.sort((a,b)=>{
-  const dateA = getFileDate(a.name);
-  const dateB = getFileDate(b.name);
+try{
 
-  if(dateA && dateB) return dateB.localeCompare(dateA);
-  if(dateA) return -1;
-  if(dateB) return 1;
+const r=await fetch(API+path);
 
-  return b.name.localeCompare(a.name);
- });
+if(!r.ok)return[];
+
+const d=await r.json();
+
+return Array.isArray(d)
+?d.filter(f=>f.type==="file")
+:[];
+
+}catch(e){
+
+console.error("Erreur de chargement :",e);
+return[];
+
 }
 
-/* Chargement d'un dossier GitHub */
-
-async function getFiles(folder,extensions){
-
- const response = await fetch(API_BASE + folder);
-
- if(!response.ok){
-  throw new Error("Impossible de charger le dossier " + folder);
- }
-
- const files = await response.json();
-
- const filtered = files.filter(file=>{
-  if(file.type !== "file") return false;
-
-  const extension = file.name.split(".").pop().toLowerCase();
-
-  return extensions.includes(extension);
- });
-
- // Suppression des doublons de noms.
- const unique = [
-  ...new Map(
-   filtered.map(file=>[file.name.toLowerCase(),file])
-  ).values()
- ];
-
- return sortNewest(unique);
 }
 
-/* Protection limitée aux médias */
+function openLightbox(src){
 
-function protectMedia(element){
- element.addEventListener("contextmenu",e=>e.preventDefault());
- element.addEventListener("dragstart",e=>e.preventDefault());
+document.getElementById("lightboxImg").src=src;
+document.getElementById("lightbox").classList.add("open");
+
 }
 
-/* Chargement des photos */
+function closeLightbox(){
 
-async function loadPhotos(){
+document.getElementById("lightbox").classList.remove("open");
 
- const grid = document.getElementById("photoGrid");
-
- try{
-
-  const photos = await getFiles(
-   GITHUB_PHOTO_FOLDER,
-   PHOTO_EXTENSIONS
-  );
-
-  if(photos.length === 0){
-   grid.innerHTML =
-    '<div class="empty-message">Aucune photo disponible pour le moment.</div>';
-   return;
-  }
-
-  grid.innerHTML = "";
-
-  // La photo ABCDEF est réservée à la couverture.
-  // On la retire de la galerie pour éviter sa répétition.
-  const galleryPhotos = photos.filter(file=>{
-   const base = file.name.replace(/\.[^.]+$/,"").toUpperCase();
-   return base !== "ABCDEF";
-  });
-
-  if(galleryPhotos.length === 0){
-   grid.innerHTML =
-    '<div class="empty-message">Aucune autre photo disponible pour le moment.</div>';
-   return;
-  }
-
-  galleryPhotos.forEach(file=>{
-
-   const card = document.createElement("div");
-   card.className = "media-card";
-
-   const img = document.createElement("img");
-   img.src = file.download_url;
-   img.alt = "Réalisation TAYARI CONSTRUCTION SARL";
-   img.loading = "lazy";
-
-   img.onerror = ()=>card.remove();
-
-   const watermark = document.createElement("div");
-   watermark.className = "watermark";
-   watermark.textContent = "TAYARI CONSTRUCTION";
-
-   card.appendChild(img);
-   card.appendChild(watermark);
-
-   protectMedia(card);
-
-   grid.appendChild(card);
-  });
-
- }catch(error){
-
-  console.error(error);
-
-  grid.innerHTML =
-   '<div class="empty-message">Impossible de charger les photos. Vérifiez le dépôt GitHub et le dossier photos.</div>';
- }
 }
 
-/* Chargement des vidéos */
+document.getElementById("lightbox").addEventListener("click",function(e){
 
-async function loadVideos(){
+if(e.target===this)closeLightbox();
 
- const grid = document.getElementById("videoGrid");
-
- try{
-
-  const videos = await getFiles(
-   GITHUB_VIDEO_FOLDER,
-   VIDEO_EXTENSIONS
-  );
-
-  if(videos.length === 0){
-   grid.innerHTML =
-    '<div class="empty-message">Aucune vidéo disponible pour le moment.</div>';
-   return;
-  }
-
-  grid.innerHTML = "";
-
-  videos.forEach(file=>{
-
-   // La vidéo de bienvenue n'est jamais affichée.
-   if(file.name.split(".")[0] === "12345678") return;
-
-   const card = document.createElement("div");
-   card.className = "media-card";
-
-   const video = document.createElement("video");
-
-   video.src = file.download_url;
-   video.controls = true;
-   video.playsInline = true;
-   video.preload = "metadata";
-   video.controlsList = "nodownload";
-
-   // Son activé pour toutes les vidéos.
-   video.muted = false;
-   video.volume = 1;
-
-   video.onerror = ()=>card.remove();
-
-   const watermark = document.createElement("div");
-   watermark.className = "watermark";
-   watermark.textContent = "TAYARI CONSTRUCTION";
-
-   card.appendChild(video);
-   card.appendChild(watermark);
-
-   protectMedia(card);
-
-   grid.appendChild(card);
-  });
-
-  if(grid.children.length === 0){
-   grid.innerHTML =
-    '<div class="empty-message">Aucune vidéo disponible pour le moment.</div>';
-  }
-
- }catch(error){
-
-  console.error(error);
-
-  grid.innerHTML =
-   '<div class="empty-message">Impossible de charger les vidéos. Vérifiez le dépôt GitHub et le dossier videos.</div>';
- }
-}
-
-/* ==========================================
-   PHOTO DE COUVERTURE ABCDEF
-========================================== */
-
-async function loadCover(){
-
- try{
-
-  const files = await getFiles(
-   GITHUB_PHOTO_FOLDER,
-   PHOTO_EXTENSIONS
-  );
-
-  const cover = files.find(file=>{
-   const base = file.name.replace(/\.[^.]+$/,"").toUpperCase();
-   return base === "ABCDEF";
-  });
-
-  if(cover){
-
-   document.querySelector(".hero").style.backgroundImage =
-    `linear-gradient(90deg,rgba(4,19,40,.94),rgba(4,19,40,.65)),url("${cover.download_url}")`;
-  }
-
- }catch(error){
-  console.error("Photo de couverture non trouvée :",error);
- }
-}
-
-/* ==========================================
-   NAVIGATION ACTIVE
-========================================== */
-
-const navLinks = document.querySelectorAll("nav a");
-
-const observer = new IntersectionObserver(entries=>{
-
- entries.forEach(entry=>{
-
-  if(entry.isIntersecting){
-
-   navLinks.forEach(link=>{
-    link.classList.remove("active");
-
-    if(link.getAttribute("href") === "#"+entry.target.id){
-     link.classList.add("active");
-    }
-   });
-  }
-
- });
-
-},{threshold:.35});
-
-document.querySelectorAll("main section").forEach(section=>{
- observer.observe(section);
 });
 
-/* ==========================================
-   LANCEMENT DES GALERIES
-========================================== */
+function mediaItem(f){
 
-loadCover();
-loadPhotos();
-loadVideos();
+if(IMG.includes(ext(f.name))){
+
+return '<img loading="lazy" src="'+f.download_url+'" alt="Réalisation TAYARI CONSTRUCTION" onclick="openLightbox(this.src)">';
+
+}
+
+if(VID.includes(ext(f.name))){
+
+return '<video src="'+f.download_url+'" muted autoplay loop playsinline></video>';
+
+}
+
+return "";
+
+}
+
+async function loadAll(){
+
+const videos=await list("videos");
+
+/* VIDÉO PRINCIPALE À DROITE DU TEXTE */
+
+const heroVideo=videos.find(f=>
+normalizeName(base(f.name))==="12345678" &&
+VID.includes(ext(f.name))
+);
+
+const videoWindow=document.getElementById("videoWindow");
+
+if(heroVideo){
+
+videoWindow.innerHTML=
+'<video autoplay muted loop playsinline preload="auto">'+
+'<source src="'+heroVideo.download_url+'" type="video/mp4">'+
+'Votre navigateur ne prend pas en charge cette vidéo.'+
+'</video>';
+
+}else{
+
+videoWindow.innerHTML=
+'<div class="video-placeholder">Vidéo 12345678.mp4 introuvable dans le dossier videos.</div>';
+
+}
+
+/* PHOTOS ET AUTRES VIDÉOS */
+
+const photos=(await list("photos"))
+.filter(f=>IMG.includes(ext(f.name)));
+
+const otherVideos=videos.filter(f=>
+VID.includes(ext(f.name)) &&
+normalizeName(base(f.name))!=="12345678"
+);
+
+const all=photos.concat(otherVideos);
+
+const grid=document.getElementById("projectGrid");
+const gallery=document.getElementById("gallery");
+
+if(!all.length){
+
+grid.innerHTML='<p class="empty">Photos et vidéos bientôt disponibles</p>';
+return;
+
+}
+
+grid.innerHTML=
+all.slice(0,3).map(mediaItem).join("")+
+'<div class="voirplus" id="voirPlus"><div>Voir plus<small>Toutes les photos et vidéos</small></div></div>';
+
+const rest=all.slice(3);
+
+gallery.innerHTML=rest.length
+?rest.map(mediaItem).join("")
+:'<p class="empty">Aucune autre photo ou vidéo pour le moment</p>';
+
+function toggleGallery(){
+
+const open=gallery.classList.toggle("open");
+
+document.getElementById("voirPlus").innerHTML=
+open
+?'<div>Voir moins<small>Fermer la galerie</small></div>'
+:'<div>Voir plus<small>Toutes les photos et vidéos</small></div>';
+
+}
+
+document.getElementById("voirPlus").onclick=toggleGallery;
+
+document.getElementById("viewPortfolio").onclick=function(e){
+
+e.preventDefault();
+toggleGallery();
+
+};
+
+}
+
+loadAll();
 
 </script>
 
