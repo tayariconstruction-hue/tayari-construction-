@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a35">
+<meta name="description" content="TAYARI CONSTRUCTION SARL - Nous bâtissons votre avenir. Construction, plomberie, électricité, carrelage, finissage, peinture et soudure.">
+<title>TAYARI CONSTRUCTION SARL | Nous bâtissons votre avenir</title>
+
+<style>
+:root{
+ --navy:#071a35;
+ --blue:#102d52;
+ --blue2:#183e69;
+ --gold:#d6ad55;
+ --gold2:#f0d38b;
+ --white:#fff;
+ --light:#f4f6fa;
+ --text:#263449;
+ --shadow:5px 5px 0 rgba(214,173,85,.65);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:120px;
+}
+
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ color:var(--text);
+ background:white;
+ overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+section{padding:90px 6%}
+.container{max-width:1250px;margin:auto}
+
+.section-heading{text-align:center;margin-bottom:45px}
+.section-heading small{
+ color:#a77c25;
+ font-weight:bold;
+ letter-spacing:3px;
+ text-transform:uppercase;
+}
+.section-heading h2{
+ color:var(--navy);
+ font-size:clamp(27px,4vw,42px);
+ margin-top:12px;
+}
+.section-heading p{margin-top:12px;color:#687589}
+
+.gold-line{
+ width:65px;height:4px;
+ background:var(--gold);
+ margin:15px auto;
+ border-radius:5px;
+}
+
+/* INTRODUCTION VIDEO */
+
+#intro{
+ position:fixed;
+ inset:0;
+ z-index:99999;
+ background:#000;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ transition:opacity 1s ease,visibility 1s ease;
+}
+
+#intro video{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.intro-overlay{
+ position:absolute;
+ inset:0;
+ background:linear-gradient(transparent,rgba(0,0,0,.5));
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ pointer-events:none;
+}
+
+.intro-overlay h1{
+ color:white;
+ font-size:clamp(35px,8vw,75px);
+ letter-spacing:5px;
+ text-align:center;
+ text-shadow:0 3px 15px black;
+}
+
+#intro.hidden{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+}
+
+/* HEADER */
+
+header{
+ position:sticky;
+ top:0;
+ z-index:1000;
+ background:rgba(7,26,53,.94);
+ backdrop-filter:blur(15px);
+ border-bottom:2px solid var(--gold);
+ padding:15px 5%;
+}
+
+.brand{
+ text-align:center;
+ font-size:25px;
+ font-weight:900;
+ color:white;
+ letter-spacing:1px;
+}
+.brand span{color:var(--gold)}
+.brand-line{
+ width:80px;height:3px;
+ background:var(--gold);
+ margin:8px auto 13px;
+}
+
+nav{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ overflow-x:auto;
+ padding:5px 0;
+ scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none}
+
+nav a{
+ flex-shrink:0;
+ color:white;
+ padding:10px 15px;
+ border:1px solid var(--gold);
+ border-radius:7px;
+ font-size:13px;
+ font-weight:bold;
+ box-shadow:3px 3px 0 var(--gold);
+ transition:.25s;
+}
+nav a:hover,nav a.active{
+ background:var(--gold);
+ color:var(--navy);
+ transform:translateY(-3px);
+}
+
+/* HERO */
+
+.hero{
+ min-height:90vh;
+ display:flex;
+ align-items:center;
+ position:relative;
+ background:
+ linear-gradient(90deg,rgba(4,19,40,.94),rgba(4,19,40,.65)),
+ url('./photos/ABCDEF.jpg') center/cover no-repeat;
+ color:white;
+ padding:80px 7%;
+}
+
+.hero-content{max-width:850px;position:relative;z-index:2}
+
+.badge{
+ display:inline-block;
+ border:1px solid var(--gold);
+ color:var(--gold2);
+ padding:10px 17px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:2px;
+ margin-bottom:25px;
+}
+
+.hero h1{
+ font-size:clamp(36px,6vw,68px);
+ line-height:1.15;
+ margin-bottom:25px;
+}
+.hero h1 span{color:var(--gold)}
+
+.hero p{
+ font-size:18px;
+ line-height:1.8;
+ max-width:700px;
+ color:#e3e8f0;
+ margin-bottom:32px;
+}
+
+.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ padding:15px 22px;
+ border-radius:6px;
+ font-weight:bold;
+ font-size:13px;
+ transition:.3s;
+ margin:5px;
+ border:1px solid var(--gold);
+}
+
+.btn-gold{
+ background:var(--gold);
+ color:var(--navy);
+ box-shadow:var(--shadow);
+}
+.btn-outline{color:white;background:transparent}
+.btn:hover{transform:translateY(-4px);box-shadow:0 7px 20px #0004}
+
+.btn svg{width:19px;height:19px;fill:currentColor}
+
+/* ABOUT */
+
+.about-box{
+ max-width:950px;
+ margin:auto;
+ background:white;
+ padding:35px;
+ border-left:6px solid var(--gold);
+ border-radius:8px;
+ box-shadow:0 8px 30px #071a3512;
+ line-height:1.9;
+ font-size:17px;
+}
+
+/* SERVICES */
+
+.services{background:var(--light)}
+
+.service-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:25px;
+}
+
+.service-card{
+ background:white;
+ padding:30px 22px;
+ text-align:center;
+ border-radius:10px;
+ border-top:4px solid var(--gold);
+ box-shadow:var(--shadow);
+ transition:.3s;
+}
+
+.service-card:hover{transform:translateY(-9px)}
+
+.icon-circle{
+ width:78px;height:78px;
+ margin:0 auto 20px;
+ border:2px solid var(--gold);
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:var(--gold);
+}
+
+.icon-circle svg{
+ width:40px;height:40px;
+ stroke:currentColor;
+ fill:none;
+ stroke-width:1.7;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+.service-card h3{color:var(--navy);margin-bottom:12px}
+.service-card p{font-size:14px;line-height:1.7;color:#667386}
+
+/* GALLERIES */
+
+.gallery{background:white}
+.gallery.alt{background:var(--light)}
+
+.gallery-badge{
+ display:table;
+ margin:0 auto 25px;
+ background:var(--navy);
+ color:var(--gold2);
+ padding:10px 20px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+
+.media-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:22px;
+}
+
+.media-card{
+ position:relative;
+ overflow:hidden;
+ border-radius:10px;
+ background:var(--navy);
+ box-shadow:0 5px 18px #071a3520;
+ aspect-ratio:4/3;
+}
+
+.media-card img,.media-card video{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+}
+
+.media-card video{background:#000}
+
+.media-card video::-webkit-media-controls{
+ z-index:5;
+}
+
+.watermark{
+ position:absolute;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%) rotate(-25deg);
+ color:rgba(255,255,255,.28);
+ font-size:clamp(15px,3vw,23px);
+ font-weight:900;
+ letter-spacing:3px;
+ white-space:nowrap;
+ pointer-events:none;
+ z-index:4;
+ text-shadow:0 2px 5px #0005;
+}
+
+.empty-message{
+ text-align:center;
+ padding:35px;
+ background:var(--light);
+ border-radius:8px;
+ color:#64748b;
+ grid-column:1/-1;
+}
+
+/* INTERVENTIONS */
+
+.interventions{
+ background:var(--navy);
+ color:white;
+}
+
+.interventions .section-heading h2{color:white}
+.interventions .section-heading p{color:#cbd5e1}
+
+.intervention-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:22px;
+}
+
+.intervention-card{
+ padding:30px;
+ background:#102b4e;
+ border-radius:8px;
+ border-bottom:4px solid var(--gold);
+ box-shadow:5px 5px 0 rgba(214,173,85,.25);
+ text-align:center;
+}
+.intervention-card h3{color:var(--gold2);margin-bottom:15px}
+.intervention-card p{color:#dbe4ef;line-height:1.7;margin-bottom:20px}
+
+.intervention-card .btn{font-size:12px}
+
+/* CONTACT */
+
+.contact{
+ background:var(--gold);
+ text-align:center;
+ color:var(--navy);
+}
+
+.contact h2{
+ font-size:clamp(30px,5vw,45px);
+ margin-bottom:20px;
+}
+
+.contact p{font-size:19px;margin-bottom:25px}
+.contact .btn{
+ background:var(--navy);
+ color:white;
+ border-color:var(--navy);
+ box-shadow:4px 4px 0 rgba(7,26,53,.3);
+}
+
+/* FOOTER */
+
+footer{
+ background:#030e20;
+ color:white;
+ padding:35px 6%;
+ text-align:center;
+ border-top:4px solid var(--gold);
+}
+
+footer h3{color:var(--gold);font-size:22px;margin-bottom:12px}
+footer p{line-height:1.8;color:#cbd5e1;font-size:14px}
+
+.developer{margin-top:8px!important}
+.developer a{
+ color:var(--gold2);
+ text-decoration:underline;
+ font-weight:bold;
+}
+
+/* FLOATING WHATSAPP */
+
+.float-wa{
+ position:fixed;
+ right:20px;
+ bottom:22px;
+ width:60px;
+ height:60px;
+ background:white;
+ border:2px solid var(--navy);
+ border-radius:50%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ box-shadow:4px 4px 0 var(--gold);
+ z-index:900;
+ animation:jump 6s infinite;
+}
+
+.float-wa svg{width:33px;height:33px;fill:#20b85a}
+
+@keyframes jump{
+ 0%,92%,100%{transform:translateY(0)}
+ 94%{transform:translateY(-12px)}
+ 96%{transform:translateY(0)}
+ 98%{transform:translateY(-6px)}
+}
+
+@media(max-width:600px){
+ section{padding:65px 5%}
+ header{padding:12px 3%}
+ .brand{font-size:20px}
+ nav{justify-content:flex-start}
+ nav a{padding:9px 12px;font-size:12px}
+ .hero{min-height:85vh;padding:65px 6%}
+ .hero p{font-size:15px}
+ .about-box{padding:24px;font-size:15px}
+ .media-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .service-card{padding:22px 12px}
+ .service-card h3{font-size:15px}
+ .service-card p{font-size:12px}
+ .icon-circle{width:60px;height:60px}
+ .icon-circle svg{width:32px;height:32px}
+ .intervention-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .intervention-card{padding:20px 12px}
+ .intervention-card h3{font-size:15px}
+ .intervention-card p{font-size:12px}
+ .intervention-card .btn{padding:11px;font-size:10px}
+ .float-wa{width:54px;height:54px;right:14px;bottom:15px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  scroll-behavior:auto!important;
+  animation:none!important;
+  transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRODUCTION VIDEO -->
+<div id="intro">
+ <video id="introVideo" autoplay playsinline preload="auto">
+  <source src="./12345678.mp4" type="video/mp4">
+ </video>
+ <div class="intro-overlay">
+  <h1>BIENVENUE</h1>
+ </div>
+</div>
+
+<!-- HEADER -->
+<header>
+ <div class="brand">
+  TAYARI <span>CONSTRUCTION SARL</span>
+ </div>
+ <div class="brand-line"></div>
+
+ <nav>
+  <a href="#accueil">Accueil</a>
+  <a href="#apropos">À propos</a>
+  <a href="#services">Services</a>
+  <a href="#photos">Photos</a>
+  <a href="#videos">Vidéos</a>
+  <a href="#interventions">Interventions</a>
+  <a href="#contact">Contact</a>
+ </nav>
+</header>
+
+<main>
+
+<!-- ACCUEIL -->
+<section class="hero" id="accueil">
+ <div class="hero-content">
+  <span class="badge">BÂTIMENT ET TRAVAUX TECHNIQUES</span>
+
+  <h1>
+   BIENVENUE SUR LE SITE OFFICIEL DE
+   <span>TAYARI CONSTRUCTION SARL</span>
+  </h1>
+
+  <p>
+   Nous sommes une entreprise générale de construction spécialisée
+   dans les travaux de bâtiment, les installations techniques,
+   les finitions et les solutions adaptées à vos projets.
+   Notre engagement : qualité, expertise, confiance et réactivité.
+  </p>
+
+  <a href="#photos" class="btn btn-gold">DÉCOUVRIR NOS RÉALISATIONS</a>
+
+  <a href="https://wa.me/243907470757" target="_blank" class="btn btn-outline">
+   <svg viewBox="0 0 24 24">
+    <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.5-.8-1.7-.9s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.3.2-.4.7-1.2.1-.2 0-.4 0-.5l-.8-1.8c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3s-.9.9-.9 2.1 1 2.4 1.1 2.6c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/>
+   </svg>
+   NOUS CONTACTER
+  </a>
+ </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos">
+ <div class="container">
+  <div class="section-heading">
+   <small>Notre identité</small>
+   <h2>À PROPOS DE NOUS</h2>
+   <div class="gold-line"></div>
+  </div>
+
+  <div class="about-box">
+   <strong>TAYARI CONSTRUCTION SARL</strong> est un groupe général
+   de construction qui accompagne les particuliers, les entreprises
+   et les partenaires dans la réalisation de leurs projets.
+
+   De la construction des structures aux travaux de finissage,
+   en passant par les installations techniques, nous mettons
+   notre expertise au service de vos ambitions.
+
+   <br><br>
+   <strong>Nos valeurs :</strong>
+   Qualité, Expertise, Confiance et Réactivité.
+
+   <br><br>
+   <strong>Notre slogan :</strong>
+   Nous bâtissons votre avenir.
+  </div>
+ </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+ <div class="container">
+  <div class="section-heading">
+   <small>Nos compétences</small>
+   <h2>NOS SERVICES</h2>
+   <div class="gold-line"></div>
+   <p>Des solutions professionnelles pour tous vos projets.</p>
+  </div>
+
+  <div class="service-grid">
+
+   <!-- CONSTRUCTION INDUSTRIELLE -->
+   <article class="service-card">
+    <div class="icon-circle">
+     <svg viewBox="0 0 48 48">
+      <path d="M5 40h38M9 40V25h30v15M14 25v-8h20v8M5 8h30M10 8v12M35 8l-7 7M32 8h3v3"/>
+      <path d="M15 31h5v5h-5zM28 31h5v5h-5z"/>
+     </svg>
+    </div>
+    <h3>Construction Industrielle</h3>
+    <p>Bâtiments industriels, entrepôts et structures métalliques.</p>
+   </article>
+
+   <!-- PLOMBERIE -->
+   <article class="service-card">
+    <div class="icon-circle">
+     <svg viewBox="0 0 48 48">
+      <path d="M9 19h30v6H9zM14 19V9h14v10M28 13h7v6M39 25v5"/>
+      <path d="M39 30c0 4-5 4-5 0 0-2 2.5-5 2.5-5S39 28 39 30z"/>
+     </svg>
+    </div>
+    <h3>Plomberie</h3>
+    <p>Installation, dépannage et rénovation sanitaire.</p>
+   </article>
+
+   <!-- ELECTRICITE -->
+   <article class="service-card">
+    <div class="icon-circle">
+     <svg viewBox="0 0 48 48">
+      <rect x="9" y="6" width="30" height="36" rx="3"/>
+      <path d="M17 13h14v8H17zM17 29h5M17 35h5"/>
+      <path d="M29 25l-6 9h5l-2 7 7-11h-5l1-5z"/>
+     </svg>
+    </div>
+    <h3>Électricité</h3>
+    <p>Installation électrique, mise aux normes et maintenance.</p>
+   </article>
+
+   <!-- CARRELAGE -->
+   <article class="service-card">
+    <div class="icon-circle">
+     <svg viewBox="0 0 48 48">
+      <path d="M7 7h16v16H7zM25 7h16v16H25zM7 25h16v16H7zM25 25h16v16H25z"/>
+      <path d="M15 7v16M7 15h16M33 7v16M25 15h16M15 25v16M7 33h16M33 25v16M25 33h16"/>
+     </svg>
+    </div>
+    <h3>Carrelage</h3>
+    <p>Pose de carrelage, sols et murs, finitions soignées.</p>
+   </article>
+
+   <!-- FINISSAGE -->
+   <article class="service-card">
+    <div class="icon-circle">
+     <svg viewBox="0 0 48 48">
+      <path d="M8 34l18-18 7 7-18 18zM26 16l5-5 7 7-5 5M7 42h34"/>
+      <path d="M13 34l5 5M29 18l5 5"/>
+     </svg>
+    </div>
+    <h3>Finissage</h3>
+    <p>Staff, plafond, enduits et finitions intérieures.</p>
+   </article>
+
+   <!-- PEINTURE -->
+   <article class="service-card">
+    <div class="icon-circle">
+     <svg viewBox="0 0 48 48">
+      <path d="M9 9h30v12H9zM13 21v7h22v-7M24 28v14M20 42h8"/>
+      <path d="M15 13h18M19 9v12M29 9v12"/>
+     </svg>
+    </div>
+    <h3>Peinture</h3>
+    <p>Peinture intérieure et extérieure, finition impeccable.</p>
+   </article>
+
+   <!-- SOUDURE -->
+   <article class="service-card">
+    <div class="icon-circle">
+     <svg viewBox="0 0 48 48">
+      <path d="M8 33h15l6-7 7 4-7 9H13zM23 33l7-13 6 3-5 10"/>
+      <path d="M34 11l3-4M40 16h5M35 21l4 4M12 10l2-4M7 15H3"/>
+      <path d="M29 17l3-3M32 12l3-3"/>
+     </svg>
+    </div>
+    <h3>Soudure</h3>
+    <p>Structures métalliques, portails et réparations.</p>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- PHOTOS -->
+<section class="gallery" id="photos">
+ <div class="container">
+  <div class="section-heading">
+   <small>Nos réalisations</small>
+   <h2>RÉALISATIONS & INTERVENTIONS</h2>
+   <div class="gold-line"></div>
+  </div>
+
+  <div class="gallery-badge">GALERIE EN LIGNE</div>
+  <div class="media-grid" id="photoGrid">
+   <div class="empty-message">Chargement des photos...</div>
+  </div>
+ </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="gallery alt" id="videos">
+ <div class="container">
+  <div class="section-heading">
+   <small>En images</small>
+   <h2>NOS VIDÉOS</h2>
+   <div class="gold-line"></div>
+  </div>
+
+  <div class="gallery-badge">VIDÉOS EN LIGNE</div>
+  <div class="media-grid" id="videoGrid">
+   <div class="empty-message">Chargement des vidéos...</div>
+  </div>
+ </div>
+</section>
+
+<!-- INTERVENTIONS -->
+<section class="interventions" id="interventions">
+ <div class="container">
+  <div class="section-heading">
+   <small>Nos engagements</small>
+   <h2>CE QUE NOUS FAISONS</h2>
+   <div class="gold-line"></div>
+   <p>Nous vous accompagnons dans vos projets.</p>
+  </div>
+
+  <div class="intervention-grid">
+
+   <article class="intervention-card">
+    <h3>Construction</h3>
+    <p>Nous réalisons vos projets de construction avec professionnalisme.</p>
+    <a class="btn btn-gold" href="https://wa.me/243907470757" target="_blank">Nous contacter</a>
+   </article>
+
+   <article class="intervention-card">
+    <h3>Finitions</h3>
+    <p>Nous apportons soin et précision aux détails de vos ouvrages.</p>
+    <a class="btn btn-gold" href="https://wa.me/243907470757" target="_blank">Nous contacter</a>
+   </article>
+
+   <article class="intervention-card">
+    <h3>Apport d'affaires</h3>
+    <p>Nous développons des opportunités et des relations professionnelles.</p>
+    <a class="btn btn-gold" href="https://wa.me/243907470757" target="_blank">Nous contacter</a>
+   </article>
+
+   <article class="intervention-card">
+    <h3>Collaboration</h3>
+    <p>Nous travaillons avec des partenaires pour bâtir ensemble l'avenir.</p>
+    <a class="btn btn-gold" href="https://wa.me/243907470757" target="_blank">Nous contacter</a>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+ <div class="container">
+  <h2>CONTACTEZ-NOUS</h2>
+  <p>Parlons de votre prochain projet de construction.</p>
+
+  <p><strong>WhatsApp : +243 907 470 757</strong></p>
+
+  <a href="https://wa.me/243907470757" target="_blank" class="btn">
+   CONTACTER SUR WHATSAPP
+  </a>
+
+  <a href="https://wa.me/243907470757?text=Bonjour%20TAYARI%20CONSTRUCTION%20SARL%2C%20je%20souhaite%20demander%20un%20devis."
+   target="_blank" class="btn">
+   DEMANDER UN DEVIS
+  </a>
+ </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+ <h3>TAYARI CONSTRUCTION SARL</h3>
+ <p>Protégez-vous, confiez vos travaux à des professionnels.</p>
+ <p>Nous bâtissons votre avenir.</p>
+
+ <p style="margin-top:20px">
+ © 2027 TAYARI CONSTRUCTION SARL — Tous droits réservés.
+ </p>
+
+ <p class="developer">
+ Site développé par
+ <a href="https://wa.me/243996862287" target="_blank">Gaspard Ngoy</a>.
+ </p>
+</footer>
+
+<!-- WHATSAPP FLOTTANT -->
+<a class="float-wa"
+ href="https://wa.me/243907470757"
+ target="_blank"
+ aria-label="Contacter TAYARI CONSTRUCTION sur WhatsApp">
+ <svg viewBox="0 0 24 24">
+  <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.5-.8-1.7-.9s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.3.2-.4.7-1.2.1-.2 0-.4 0-.5l-.8-1.8c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3s-.9.9-.9 2.1 1 2.4 1.1 2.6c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/>
+ </svg>
+</a>
+
+<script>
+/* ==========================================
+   CONFIGURATION GITHUB
+   Modifier ces constantes si nécessaire.
+========================================== */
+
+const GITHUB_USER = "tayariconstruction-hue";
+const GITHUB_REPO = "tayari-construction-";
+const GITHUB_PHOTO_FOLDER = "photos";
+const GITHUB_VIDEO_FOLDER = "videos";
+
+/* ==========================================
+   INTRODUCTION VIDEO
+========================================== */
+
+const intro = document.getElementById("intro");
+const introVideo = document.getElementById("introVideo");
+
+document.body.style.overflow = "hidden";
+
+let introFinished = false;
+
+function finishIntro(){
+ if(introFinished) return;
+
+ introFinished = true;
+ intro.classList.add("hidden");
+ document.body.style.overflow = "";
+ 
+ setTimeout(()=>{
+  intro.remove();
+ },1100);
+}
+
+// Tentative de lecture automatique AVEC son.
+// Certains navigateurs peuvent bloquer cette lecture.
+introVideo.muted = false;
+introVideo.volume = 1;
+
+const playPromise = introVideo.play();
+
+if(playPromise !== undefined){
+ playPromise.catch(()=>{
+  // Si le navigateur bloque le son, nouvelle tentative silencieuse.
+  // Les contrôles ne sont pas ajoutés : l'introduction reste automatique.
+  introVideo.muted = true;
+  introVideo.play().catch(()=>{});
+ });
+}
+
+// Fin de la vidéo ou durée maximale de 4 secondes.
+introVideo.addEventListener("ended",finishIntro);
+
+setTimeout(finishIntro,4000);
+
+// Si le fichier vidéo ne fonctionne pas.
+introVideo.addEventListener("error",finishIntro);
+
+/* ==========================================
+   GALERIES AUTOMATIQUES GITHUB
+========================================== */
+
+const API_BASE =
+ `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/`;
+
+const RAW_BASE =
+ `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/HEAD/`;
+
+/* Extensions autorisées */
+
+const PHOTO_EXTENSIONS = [
+ "jpg","jpeg","png","webp","gif"
+];
+
+const VIDEO_EXTENSIONS = [
+ "mp4","webm","ogg","mov","m4v"
+];
+
+/* Date présente dans les noms de fichiers */
+
+function getFileDate(name){
+ const match = name.match(
+  /(?:19|20)\d{2}[-_]?\d{2}[-_]?\d{2}/
+ );
+
+ if(match){
+  return match[0].replace(/[-_]/g,"");
+ }
+
+ return "";
+}
+
+/* Tri du plus récent au plus ancien */
+
+function sortNewest(files){
+ return files.sort((a,b)=>{
+  const dateA = getFileDate(a.name);
+  const dateB = getFileDate(b.name);
+
+  if(dateA && dateB) return dateB.localeCompare(dateA);
+  if(dateA) return -1;
+  if(dateB) return 1;
+
+  return b.name.localeCompare(a.name);
+ });
+}
+
+/* Chargement d'un dossier GitHub */
+
+async function getFiles(folder,extensions){
+
+ const response = await fetch(API_BASE + folder);
+
+ if(!response.ok){
+  throw new Error("Impossible de charger le dossier " + folder);
+ }
+
+ const files = await response.json();
+
+ const filtered = files.filter(file=>{
+  if(file.type !== "file") return false;
+
+  const extension = file.name.split(".").pop().toLowerCase();
+
+  return extensions.includes(extension);
+ });
+
+ // Suppression des doublons de noms.
+ const unique = [
+  ...new Map(
+   filtered.map(file=>[file.name.toLowerCase(),file])
+  ).values()
+ ];
+
+ return sortNewest(unique);
+}
+
+/* Protection limitée aux médias */
+
+function protectMedia(element){
+ element.addEventListener("contextmenu",e=>e.preventDefault());
+ element.addEventListener("dragstart",e=>e.preventDefault());
+}
+
+/* Chargement des photos */
+
+async function loadPhotos(){
+
+ const grid = document.getElementById("photoGrid");
+
+ try{
+
+  const photos = await getFiles(
+   GITHUB_PHOTO_FOLDER,
+   PHOTO_EXTENSIONS
+  );
+
+  if(photos.length === 0){
+   grid.innerHTML =
+    '<div class="empty-message">Aucune photo disponible pour le moment.</div>';
+   return;
+  }
+
+  grid.innerHTML = "";
+
+  // La photo ABCDEF est réservée à la couverture.
+  // On la retire de la galerie pour éviter sa répétition.
+  const galleryPhotos = photos.filter(file=>{
+   const base = file.name.replace(/\.[^.]+$/,"").toUpperCase();
+   return base !== "ABCDEF";
+  });
+
+  if(galleryPhotos.length === 0){
+   grid.innerHTML =
+    '<div class="empty-message">Aucune autre photo disponible pour le moment.</div>';
+   return;
+  }
+
+  galleryPhotos.forEach(file=>{
+
+   const card = document.createElement("div");
+   card.className = "media-card";
+
+   const img = document.createElement("img");
+   img.src = file.download_url;
+   img.alt = "Réalisation TAYARI CONSTRUCTION SARL";
+   img.loading = "lazy";
+
+   img.onerror = ()=>card.remove();
+
+   const watermark = document.createElement("div");
+   watermark.className = "watermark";
+   watermark.textContent = "TAYARI CONSTRUCTION";
+
+   card.appendChild(img);
+   card.appendChild(watermark);
+
+   protectMedia(card);
+
+   grid.appendChild(card);
+  });
+
+ }catch(error){
+
+  console.error(error);
+
+  grid.innerHTML =
+   '<div class="empty-message">Impossible de charger les photos. Vérifiez le dépôt GitHub et le dossier photos.</div>';
+ }
+}
+
+/* Chargement des vidéos */
+
+async function loadVideos(){
+
+ const grid = document.getElementById("videoGrid");
+
+ try{
+
+  const videos = await getFiles(
+   GITHUB_VIDEO_FOLDER,
+   VIDEO_EXTENSIONS
+  );
+
+  if(videos.length === 0){
+   grid.innerHTML =
+    '<div class="empty-message">Aucune vidéo disponible pour le moment.</div>';
+   return;
+  }
+
+  grid.innerHTML = "";
+
+  videos.forEach(file=>{
+
+   // La vidéo de bienvenue n'est jamais affichée.
+   if(file.name.split(".")[0] === "12345678") return;
+
+   const card = document.createElement("div");
+   card.className = "media-card";
+
+   const video = document.createElement("video");
+
+   video.src = file.download_url;
+   video.controls = true;
+   video.playsInline = true;
+   video.preload = "metadata";
+   video.controlsList = "nodownload";
+
+   // Son activé pour toutes les vidéos.
+   video.muted = false;
+   video.volume = 1;
+
+   video.onerror = ()=>card.remove();
+
+   const watermark = document.createElement("div");
+   watermark.className = "watermark";
+   watermark.textContent = "TAYARI CONSTRUCTION";
+
+   card.appendChild(video);
+   card.appendChild(watermark);
+
+   protectMedia(card);
+
+   grid.appendChild(card);
+  });
+
+  if(grid.children.length === 0){
+   grid.innerHTML =
+    '<div class="empty-message">Aucune vidéo disponible pour le moment.</div>';
+  }
+
+ }catch(error){
+
+  console.error(error);
+
+  grid.innerHTML =
+   '<div class="empty-message">Impossible de charger les vidéos. Vérifiez le dépôt GitHub et le dossier videos.</div>';
+ }
+}
+
+/* ==========================================
+   PHOTO DE COUVERTURE ABCDEF
+========================================== */
+
+async function loadCover(){
+
+ try{
+
+  const files = await getFiles(
+   GITHUB_PHOTO_FOLDER,
+   PHOTO_EXTENSIONS
+  );
+
+  const cover = files.find(file=>{
+   const base = file.name.replace(/\.[^.]+$/,"").toUpperCase();
+   return base === "ABCDEF";
+  });
+
+  if(cover){
+
+   document.querySelector(".hero").style.backgroundImage =
+    `linear-gradient(90deg,rgba(4,19,40,.94),rgba(4,19,40,.65)),url("${cover.download_url}")`;
+  }
+
+ }catch(error){
+  console.error("Photo de couverture non trouvée :",error);
+ }
+}
+
+/* ==========================================
+   NAVIGATION ACTIVE
+========================================== */
+
+const navLinks = document.querySelectorAll("nav a");
+
+const observer = new IntersectionObserver(entries=>{
+
+ entries.forEach(entry=>{
+
+  if(entry.isIntersecting){
+
+   navLinks.forEach(link=>{
+    link.classList.remove("active");
+
+    if(link.getAttribute("href") === "#"+entry.target.id){
+     link.classList.add("active");
+    }
+   });
+  }
+
+ });
+
+},{threshold:.35});
+
+document.querySelectorAll("main section").forEach(section=>{
+ observer.observe(section);
+});
+
+/* ==========================================
+   LANCEMENT DES GALERIES
+========================================== */
+
+loadCover();
+loadPhotos();
+loadVideos();
+
+</script>
+
+</body>
+</html>
